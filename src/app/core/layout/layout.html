@@ -1,0 +1,20 @@
+<div class="app-container">
+  <nav class="navbar">
+    <div class="logo">📊 Portfolio Manager</div>
+
+    @if (auth.isLoggedIn()) {
+      <div class="nav-links">
+        <a routerLink="/dashboard">Dashboard</a>
+        <a routerLink="/portfolio">Portfolio</a>
+        @if (auth.isPortfolioManager()) {
+          <a routerLink="/trade">Trade</a>
+        }
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      </div>
+    }
+  </nav>
+
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+@if (auth.isPortfolioManager()) {
+  <app-trade [clientId]="selectedClientId"></app-trade>
+}
+
+@if (auth.isPortfolioManager()) {
+  <div class="card">
+      <h2>Clients</h2>
+
+      <ul class="client-list">
+          <li *ngFor="let client of clients" (click)="selectClient(client.id)"
+              [class.active]="client.id === selectedClientId">
+              {{ client.name }}
+          </li>
+      </ul>
+  </div>
+}
+
+<div class="card">
+    <h2>Portfolio</h2>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Quantity</th>
+                <th>Avg Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let portfolio of portfolios">
+                <ng-container *ngIf="portfolio.clientId === selectedClientId">
+                    <tr *ngFor="let holding of portfolio.holdings">
+                        <td>{{ holding.symbol }}</td>
+                        <td>{{ holding.quantity }}</td>
+                        <td>{{ holding.avgPrice }}</td>
+                    </tr>
+                </ng-container>
+            </ng-container>
+        </tbody>
+    </table>
+</div>

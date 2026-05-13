@@ -1,0 +1,41 @@
+<h2>Dashboard</h2>
+
+<div class="dashboard-grid">
+
+  <!-- Summary Cards -->
+   @if (auth.isPortfolioManager()) {
+    <div class="card summary">
+        <h3>Total Clients</h3>
+        <p>{{ totalClients }}</p>
+    </div>
+   }
+  <div class="card summary">
+    <h3>Total Positions</h3>
+    <p>{{ totalPositions }}</p>
+  </div>
+
+  <div class="card summary">
+    <h3>Total Portfolio Value</h3>
+    <p>${{ totalValue | number:'1.0-0' }}</p>
+  </div>
+
+</div>
+
+<!-- Top Holdings -->
+<div class="card">
+  <h3>Top Holdings</h3>
+
+  <table class="table">
+    <tr>
+      <th>Symbol</th>
+      <th>Quantity</th>
+      <th>Value</th>
+    </tr>
+
+    <tr *ngFor="let holding of topHoldings">
+      <td>{{ holding.symbol }}</td>
+      <td>{{ holding.quantity }}</td>
+      <td>{{ holding.quantity * holding.avgPrice | number:'1.0-0' }}</td>
+    </tr>
+  </table>
+</div>

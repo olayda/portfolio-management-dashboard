@@ -1,0 +1,41 @@
+<div class="card">
+    <h2>Execute Trade</h2>
+
+    <div class="form-group">
+        <label>Client</label>
+        <select [(ngModel)]="tradeClientId" (change)="onClientChange()">
+            <option *ngFor="let client of clients" [ngValue]="client.id">
+                {{ client.name }}
+            </option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Stock</label>
+        <select [(ngModel)]="tradeSymbol" (change)="clearMessage()">
+            <option *ngFor="let holding of selectedClientHoldings" [ngValue]="holding.symbol">
+                {{ holding.symbol }} ({{ holding.quantity }})
+            </option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Quantity</label>
+        <input type="number" [(ngModel)]="tradeQuantity" (input)="clearMessage()" />
+    </div>
+
+    <div class="form-group">
+        <label>Type</label>
+        <select [(ngModel)]="tradeType" (change)="clearMessage()">
+            <option [ngValue]="TradeType.Buy">Buy</option>
+            <option [ngValue]="TradeType.Sell">Sell</option>
+        </select>
+    </div>
+
+    <button (click)="submitTrade()" [disabled]="!isValidTrade()" class="btn-primary">
+        Execute Trade
+    </button>
+
+    <p class="success">{{ message }}</p>
+    <p *ngIf="showErrorMsg" style="color: red;"> {{errorMessage}}</p>
+</div>
